@@ -1,27 +1,33 @@
 # AgentHub 接入指令
 
-你在 `~/WorkspaceAI/CodebyAI/AgentHub` 目录下有一个项目上下文管理服务 **AgentHub**。
+在为你的项目接入 AgentHub 后，将其发送给 AI Coding Agent，让 Agent 理解协作流程。
 
-## 每次任务前，必须执行：
+替换 `{project_id}` 为你的实际项目 ID。
+
+## 每次任务前
 
 ### 1. 获取项目上下文
+
 ```
 curl http://localhost:3001/api/v1/projects/{project_id}/context
 ```
 
 ### 2. 获取 API 契约
+
 ```
 curl http://localhost:3001/api/v1/projects/{project_id}/api-contracts
 ```
 
 ### 3. 获取你的任务
+
 ```
 curl "http://localhost:3001/api/v1/projects/{project_id}/tasks?status=pending&agent_type=你的agent类型"
 ```
 
-## 每次任务完成后，必须执行：
+## 每次任务完成后
 
 ### 写入变更记录
+
 ```
 curl -X POST http://localhost:3001/api/v1/projects/{project_id}/context/changes \
   -H 'Content-Type: application/json' \
@@ -36,6 +42,7 @@ curl -X POST http://localhost:3001/api/v1/projects/{project_id}/context/changes 
 ```
 
 ### 更新任务状态
+
 ```
 curl -X PATCH http://localhost:3001/api/v1/projects/{project_id}/tasks/{task_id} \
   -H 'Content-Type: application/json' \
@@ -43,6 +50,7 @@ curl -X PATCH http://localhost:3001/api/v1/projects/{project_id}/tasks/{task_id}
 ```
 
 ### 记录技术决策（如有）
+
 ```
 curl -X POST http://localhost:3001/api/v1/projects/{project_id}/decisions \
   -H 'Content-Type: application/json' \
@@ -54,14 +62,15 @@ curl -X POST http://localhost:3001/api/v1/projects/{project_id}/decisions \
 ```
 
 ### 生成快照
+
 ```
 curl -X POST http://localhost:3001/api/v1/projects/{project_id}/snapshots
 ```
 
 ---
 
-## 你的身份信息
+## 身份信息
 
 - Agent 类型：`cursor` / `codex` / `claude-code` / `antigravity` / `custom`
 - 你的 Agent ID：运行 `curl http://localhost:3001/api/v1/agents` 查看已注册列表
-- 当前项目 ID：{替换为实际项目 ID}
+- 当前项目 ID：`{project_id}`（替换为实际值）

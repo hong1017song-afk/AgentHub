@@ -1,8 +1,28 @@
-node_modules/
-.next/
-dist/
+# OS
 .DS_Store
-*.log
+
+# dependencies
+node_modules/
+
+# build outputs
+dist/
+.next/
+*.tsbuildinfo
+
+# env / secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+
+# local agent/tool configs
+.opencode/
+dev-launcher*.service.json
+
+# local recovery/debug scripts
+restore.js
+
+# local data
+*.db
+*.sqlite
+*.sqlite3
+.agent-hub/
